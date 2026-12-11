@@ -29,10 +29,15 @@ jobs:
 
           import yaml
 
-          branches = ["rhoai-3.4", "rhoai-3.5-ea.1", "rhoai-3.5-ea.2", "rhoai-3.5", "rhoai-3.6-ea.1", "rhoai-3.6-ea.2", "rhoai-3.6", "rhoai-3.7-ea.1"]
+          # Insert "" between branch names to start a new row of badges.
+          branches = ["rhoai-3.4", "rhoai-3.5-ea.1", "rhoai-3.5-ea.2", "rhoai-3.5", "rhoai-3.6-ea.1", "rhoai-3.6-ea.2", "rhoai-3.6", "rhoai-3.7-ea.1", "rhoai-3.7"]
           badge_lines = []
 
           for branch in branches:
+              if branch == "":
+                  badge_lines.append("<br>")
+                  continue
+
               url = (
                   "https://raw.githubusercontent.com/red-hat-data-services/mlflow-operator/"
                   f"{branch}/config/component_metadata.yaml"
